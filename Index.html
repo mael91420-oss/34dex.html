@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>☠️ZYPHERON SPAM EDIT1 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0a1a2f, #000);
+  color:white;
+  display:flex;
+  justify-content:center;
+}
+
+/* fond grille futuriste */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-image: linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index:-1;
+}
+
+.container{
+  width:100%;
+  max-width:500px;
+  padding:15px;
+}
+
+/* carte */
+.card{
+  background:rgba(0, 30, 60, 0.6);
+  border:1px solid rgba(0,255,255,0.3);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 0 20px rgba(0,255,255,0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* titre */
+.title{
+  font-size:20px;
+  text-align:center;
+  font-weight:600;
+  color:#00eaff;
+  text-shadow:0 0 10px #00eaff;
+}
+
+/* inputs */
+input, textarea, select{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:#061421;
+  border:1px solid #00eaff;
+  color:white;
+  border-radius:10px;
+}
+
+/* bouton */
+button{
+  margin-top:15px;
+  padding:14px;
+  width:100%;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#00eaff,#0099ff);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 10px #00eaff;
+}
+
+/* preview */
+.preview{
+  margin-top:15px;
+  padding:15px;
+  background:#061421;
+  border:1px solid #00eaff;
+  border-radius:10px;
+  white-space:pre-wrap;
+  font-size:14px;
+}
+
+/* footer */
+.footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  color:#00eaff;
+  opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+<div class="title">☠️ ZYPHERON SPAM EDIT1 🌹</div>
+</div>
+
+<div class="card">
+
+<select id="lang">
+<option>Français</option>
+<option>English</option>
+<option>Español</option>
+<option>Deutsch</option>
+<option>Italiano</option>
+<option>Português</option>
+<option>Nederlands</option>
+<option>Русский</option>
+<option>العربية</option>
+<option>中文</option>
+<option>日本語</option>
+<option>한국어</option>
+<option>Türkçe</option>
+<option>हिन्दी</option>
+<option>Swahili</option>
+<option>Polski</option>
+<option>Română</option>
+<option>Svenska</option>
+<option>ไทย</option>
+<option>Tiếng Việt</option>
+</select>
+
+<input id="target" placeholder="Numéro cible">
+
+<textarea id="desc" placeholder="Colle ici le texte généré"></textarea>
+
+<button onclick="generateIA()">⚡ Générer IA</button>
+
+<div id="preview" class="preview"></div>
+
+<button onclick="sendMail()">📧 Envoyer</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+® MR DEVIS PRIME FATHER ZYPHERON
+</div>
+
+<script>
+
+async function generateIA(){
+
+try{
+
+let prompt = `
+Langue: ${lang.value}
+Numéro: ${target.value}
+
+Rédige un rapport professionnel long et structuré.
+`;
+
+let res = await fetch("https://api.openai.com/v1/chat/completions", {
+method:"POST",
+headers:{
+"Authorization":"Bearer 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", // 🔴 MET TA CLÉ ICI
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+model:"gpt-4o-mini",
+messages:[{role:"user",content:prompt}]
+})
+});
+
+let data = await res.json();
+
+if(!data.choices){
+alert("Erreur API");
+return;
+}
+
+let texte = data.choices[0].message.content;
+
+preview.innerHTML = texte.replace(/\n/g,"<br>");
+window.generatedText = texte;
+
+alert("📋 Copie et colle dans la description");
+
+}catch(e){
+alert("Erreur : " + e.message);
+}
+
+}
+
+function sendMail(){
+
+if(!window.generatedText){
+alert("Génère d'abord !");
+return;
+}
+
+if(desc.value !== window.generatedText){
+alert("Colle le texte généré !");
+return;
+}
+
+let emails = "support@support.whatsapp.com,support@whatsapp.com, accessibility@support.whatsapp.com,noreply@whatsapp.com,admin@whatsapp.com,assistance@whatsapp.com,service@whatsapp.com,info@whatsapp.com,help@whatsapp.com,help@support.whatsapp.com,smb_web@support.whatsapp.com,iphone@support.whatsapp.com,android@support.whatsapp.com";
+
+window.location.href =
+`mailto:${emails}?body=${encodeURIComponent(desc.value)}`;
+
+}
+
+</script>
+
+</body>
+                    </html>
